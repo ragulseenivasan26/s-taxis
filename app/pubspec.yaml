@@ -1,0 +1,85 @@
+name: s_taxi
+description: S-TAXI Kovilpatti — taxi booking app (Passenger + Driver roles).
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Auth
+  firebase_core: ^3.8.0
+  firebase_auth: ^5.3.3
+  google_sign_in: ^6.2.2
+
+  # State management
+  provider: ^6.1.2
+
+  # Networking
+  http: ^1.2.2
+
+  # Maps — using OpenStreetMap for now (no API key/billing needed).
+  # NOTE: tile.openstreetmap.org is a demo server, not licensed for
+  # production/commercial traffic — swap to a paid OSM provider
+  # (Mapbox, Stadia Maps, Geoapify) or Google Maps before going live.
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+  geolocator: ^13.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_native_splash: ^2.4.1
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/logo.jpg
+    - assets/images/logo_square.png
+
+# logo_square.png is generated FROM logo.jpg (the original, which is a tall
+# 1024x1536 canvas with the actual S-TAXI wordmark sitting in a short band
+# across the middle — only ~960x480 of real content). Android's adaptive
+# launcher icon and its Android 12+ splash icon both scale-to-cover and
+# then crop a square out of whatever source image they're given, which is
+# exactly what clipped the S and the I before: a square crop of a tall
+# image cuts off the sides. logo_square.png is pre-built as an actual
+# square (the real wordmark centered on plain background, occupying only
+# ~60% of the canvas), so there's nothing left for any tool to crop.
+
+# This replaces the default Flutter launcher icon (the one still showing
+# on your home screen right now) with the real S-TAXI logo.
+#
+# Takes effect after, on your machine:
+#   flutter pub get
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/logo_square.png"
+  adaptive_icon_background: "#F8F8F8"
+  adaptive_icon_foreground: "assets/images/logo_square.png"
+
+# Replaces the default Flutter splash screen (the blue Flutter logo you see
+# for a moment when the app cold-starts, before Dart even runs) with the
+# real S-TAXI logo, using the same pre-squared, pre-padded image so the
+# Android 12+ variant (which, like the launcher icon, masks/crops to a
+# square) can't clip it either.
+#
+# Takes effect after, on your machine:
+#   flutter pub get
+#   dart run flutter_native_splash:create
+# (both of these write into the android/ and ios/ native project folders,
+# which aren't part of what I can edit here.)
+flutter_native_splash:
+  color: "#F8F8F8"
+  image: assets/images/logo_square.png
+  android_12:
+    color: "#F8F8F8"
+    image: assets/images/logo_square.png

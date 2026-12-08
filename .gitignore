@@ -1,0 +1,24 @@
+# Backend
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.env
+backend/firebase-service-account.json
+*.pyc
+
+# Flutter
+app/.dart_tool/
+app/build/
+app/android/
+app/ios/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/lib/firebase_options.dart
+*.jks
+key.properties
+
+# Web
+web/node_modules/
+web/dist/
+web/.vite/
+web/.env
+*.tsbuildinfo

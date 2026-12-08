@@ -1,0 +1,17 @@
+{
+  "name": "S-TAXI Kovilpatti",
+  "short_name": "S-TAXI",
+  "description": "Book Sedans, SUVs & Rentals in Kovilpatti or sign in as an S-TAXI Driver Partner.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F8F8",
+  "theme_color": "#E2231A",
+  "icons": [
+    {
+      "src": "/logo_square.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
